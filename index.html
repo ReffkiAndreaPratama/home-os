@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Home OS</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="os-header">
+    <div class="brand"><span class="led" id="netLed"></span>HOME<span class="dim">/OS</span></div>
+    <div class="clock-line">
+      <span class="big-clock" id="bigClock">--:--</span>
+      <span class="date" id="dateLine">…</span>
+    </div>
+    <div class="weather-mini" id="weatherMini">…</div>
+    <button class="chip" id="settingsBtn">⚙</button>
+  </header>
+
+  <main class="os-grid">
+    <!-- kiri: rumah -->
+    <section class="cell">
+      <h2 class="cell-title">Rumah</h2>
+      <div class="device-list" id="deviceList"><p class="empty">Menghubungkan…</p></div>
+      <div class="sensor-list" id="sensorList"></div>
+    </section>
+
+    <!-- tengah: pesan & notifikasi -->
+    <section class="cell">
+      <h2 class="cell-title">Pesan Keluarga</h2>
+      <div class="messages" id="messages"></div>
+      <form class="msg-form" id="msgForm">
+        <input id="msgInput" placeholder="Tulis pesan…" autocomplete="off" maxlength="140">
+        <button class="chip" type="submit">+</button>
+      </form>
+
+      <h2 class="cell-title gap">Notifikasi PC</h2>
+      <div class="notif-list" id="notifList"><p class="empty">Belum ada.</p></div>
+    </section>
+
+    <!-- kanan: layanan -->
+    <section class="cell">
+      <h2 class="cell-title">Layanan</h2>
+      <div class="service-list" id="serviceList"></div>
+      <h2 class="cell-title gap">Cuaca</h2>
+      <div class="weather-box" id="weatherBox"><p class="empty">Memuat…</p></div>
+    </section>
+  </main>
+
+  <footer class="os-footer">
+    <span id="hostLine">host: …</span>
+    <span id="updatedLine"></span>
+  </footer>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="settings-form">
+      <h2>Pengaturan</h2>
+      <label for="hostInput">Host PC</label>
+      <input id="hostInput" placeholder="192.168.1.36">
+      <label for="toolboxPortInput">Port PC Toolbox</label>
+      <input id="toolboxPortInput" placeholder="8740">
+      <label for="cityInput">Kota cuaca</label>
+      <input id="cityInput" placeholder="Jakarta">
+      <div class="dialog-actions">
+        <button value="cancel" class="chip" type="submit">Batal</button>
+        <button value="save" class="chip accent" type="submit">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

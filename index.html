@@ -17,7 +17,7 @@
       <span class="date" id="dateLine">…</span>
     </div>
     <div class="weather-mini" id="weatherMini">…</div>
-    <button class="chip" id="settingsBtn">⚙</button>
+    <button class="chip" id="settingsBtn" type="button">⚙</button>
   </header>
 
   <main class="os-grid">
@@ -33,7 +33,7 @@
       <h2 class="cell-title">Pesan Keluarga</h2>
       <div class="messages" id="messages"></div>
       <form class="msg-form" id="msgForm">
-        <input id="msgInput" placeholder="Tulis pesan…" autocomplete="off" maxlength="140">
+        <input id="msgInput" type="text" placeholder="Tulis pesan…" autocomplete="off" maxlength="140">
         <button class="chip" type="submit">+</button>
       </form>
 
@@ -59,11 +59,11 @@
     <form method="dialog" class="settings-form">
       <h2>Pengaturan</h2>
       <label for="hostInput">Host PC</label>
-      <input id="hostInput" placeholder="192.168.1.36">
+      <input id="hostInput" type="text" placeholder="192.168.1.36">
       <label for="toolboxPortInput">Port PC Toolbox</label>
-      <input id="toolboxPortInput" placeholder="8740">
+      <input id="toolboxPortInput" type="number" min="1" max="65535" placeholder="8740">
       <label for="cityInput">Kota cuaca</label>
-      <input id="cityInput" placeholder="Jakarta">
+      <input id="cityInput" type="text" placeholder="Jakarta">
       <div class="dialog-actions">
         <button value="cancel" class="chip" type="submit">Batal</button>
         <button value="save" class="chip accent" type="submit">Simpan</button>

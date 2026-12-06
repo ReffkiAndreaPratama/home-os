@@ -1,36 +1,62 @@
 # Home OS
 
-Satu layar untuk rumah: jam & tanggal, cuaca, perangkat IOT, notifikasi PC,
-pesan keluarga, dan status semua layanan - cocok untuk TV atau tablet di ruang tamu.
+[![Platform: Web](https://img.shields.io/badge/platform-web-8df3ff)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![License: MIT](https://img.shields.io/badge/license-MIT-c9f45f)](LICENSE)
 
-## Isi layar
+One screen for the whole home: clock & date, weather, IoT devices, PC notifications,
+family messages, and the status of every service - made to stay open on a TV or
+tablet in the living room.
 
-| Bagian | Sumber |
+*Versi Bahasa Indonesia: [README.id.md](README.id.md)*
+
+## What's on screen
+
+| Section | Source |
 | --- | --- |
-| Jam, tanggal | lokal (update tiap detik) |
-| Rumah (lampu/relay + sensor) | IOT Hub `:8745` (`/api/data`) |
-| Notifikasi PC | PC Toolbox (`/api/notifications`) |
-| Layanan | cek `http://<host>:<port>/api/info` semua tool |
-| Pesan keluarga | tersimpan di perangkat |
-| Cuaca | Open-Meteo |
+| Clock, date | local (updates every second) |
+| Home (lights/relay + sensors) | IOT Hub `:8745` (`/api/data`) |
+| PC notifications | PC Toolbox (`/api/notifications`) |
+| Services | checks `http://<host>:<port>/api/info` on every tool |
+| Family messages | stored on the device |
+| Weather | [Open-Meteo](https://open-meteo.com/) (no API key) |
 
-## Jalankan
+## Requirements
 
-Sajikan lewat server HTTP (butuh server karena fetch cuaca & API lain):
+- A modern browser (TV, tablet, phone, or PC).
+- A local HTTP server - the page needs one because it fetches weather and the local APIs.
+- Optional: [IOT Hub](https://github.com/ReffkiAndreaPratama/iot-hub) on port 8745 and
+  PC Toolbox on port 8740 on the same network.
+
+## Run
+
+Serve the folder over HTTP:
 
 ```powershell
-D:\telegram-ai-bot\venv\Scripts\python.exe -m http.server 8094 --directory home-os
+python -m http.server 8094 --directory home-os
 ```
 
-Buka `http://localhost:8094/` di PC/TV, atau dari HP.
+Open `http://localhost:8094/` on the PC/TV, or from your phone.
 
-Tombol **⚙** mengatur host PC, port PC Toolbox, dan kota cuaca.
+## Configuration
 
-## Sudah diuji
+The **⚙** button opens settings for the PC host, the PC Toolbox port, and the
+weather city. Values are saved in the browser (localStorage).
 
-Di browser: jam & tanggal, cuaca Jakarta (27° Mendung + prakiraan per jam),
-2 perangkat dengan toggle, sensor (Suhu Ruang 30.4 °C), 3 notifikasi dari
-PC Toolbox, 2 layanan online, dan pesan keluarga tersimpan.
+## Data & privacy
 
-Catatan: PC Toolbox yang memakai PIN akan menampilkan "notifikasi terkunci" -
-token tidak dikirim dari halaman ini.
+Settings and family messages live only in the browser's localStorage on that
+device. The page calls Open-Meteo for weather and the local services you
+configure; nothing else leaves your network.
+
+## Tested
+
+In a browser: clock & date, Jakarta weather (27° overcast + hourly forecast),
+2 devices with toggles, a sensor (room temperature 30.4 °C), 3 notifications from
+PC Toolbox, 2 services online, and a saved family message.
+
+Note: a PC Toolbox protected by a PIN shows "notifications locked" - the page
+never sends the token.
+
+## License
+
+MIT - see [LICENSE](LICENSE).

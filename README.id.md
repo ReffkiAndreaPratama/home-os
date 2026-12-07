@@ -6,6 +6,8 @@
 Satu layar untuk rumah: jam & tanggal, cuaca, perangkat IOT, notifikasi PC,
 pesan keluarga, dan status semua layanan - cocok untuk TV atau tablet di ruang tamu.
 
+![Screenshot](docs/screenshot.png)
+
 *English version: [README.md](README.md)*
 
 ## Isi layar

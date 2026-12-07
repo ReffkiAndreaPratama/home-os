@@ -7,6 +7,8 @@ One screen for the whole home: clock & date, weather, IoT devices, PC notificati
 family messages, and the status of every service - made to stay open on a TV or
 tablet in the living room.
 
+![Screenshot](docs/screenshot.png)
+
 *Versi Bahasa Indonesia: [README.id.md](README.id.md)*
 
 ## What's on screen
